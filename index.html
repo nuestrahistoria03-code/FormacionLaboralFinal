@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final - Doctorado en Educación UTEL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --utel-green: #69B32D;
+            --utel-dark: #1e293b;
+            --utel-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--utel-bg);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 3rem 4rem;
+            box-sizing: border-box;
+            background: white;
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .utel-border {
+            border-left: 8px solid var(--utel-green);
+        }
+
+        .btn-nav {
+            background: var(--utel-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-nav:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: var(--utel-green);
+            transition: width 0.3s ease;
+        }
+
+        .card {
+            background: #f1f8eb;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #d4e9c3;
+        }
+
+        .author-tag {
+            background: #f1f5f9;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--utel-dark);
+            border: 1px solid #e2e8f0;
+        }
+
+        .logo-utel {
+            height: 60px;
+            width: auto;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f8fafc; color: var(--utel-green); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
+        
+        .slide-content::-webkit-scrollbar { width: 6px; }
+        .slide-content::-webkit-scrollbar-track { background: transparent; }
+        .slide-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <div class="slide active" id="slide-0">
+        <div class="flex justify-between items-center mb-8">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel">
+            <div class="flex gap-3">
+                <span class="author-tag">Karen Vanessa Salcedo Arellano</span>
+                <span class="author-tag">Mauricio Alirio Sanchez Bello</span>
+            </div>
+        </div>
+        <div class="slide-content items-center text-center">
+            <span class="text-sm font-bold text-green-700 uppercase tracking-widest mb-4">Proyecto Final de Aplicación</span>
+            <h1 class="text-5xl font-extrabold text-slate-800 leading-tight mb-6 max-w-4xl">
+                Programa de Desarrollo de Talento Humano con Enfoque de Competencias
+            </h1>
+            <p class="text-2xl text-slate-600 italic mb-8">Instituciones Educativas Privadas de Soacha, Cundinamarca</p>
+            <div class="w-24 h-1 bg-green-500 mb-12"></div>
+            <p class="text-base font-bold text-slate-500 uppercase tracking-tighter">Doctorado en Educación | MARZO 2026</p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 2: PROBLEMÁTICA -->
+    <div class="slide" id="slide-1">
+        <div class="flex justify-between items-center mb-4">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel opacity-50">
+        </div>
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Problemática Crítica</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-xl leading-relaxed text-slate-700">
+                        La alta rotación del personal joven (<strong class="text-green-700">menores de 30 años</strong>) en Soacha está motivada por:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-5 bg-red-50 rounded-xl border border-red-100">
+                            <i class="fas fa-money-bill-wave text-red-500 text-2xl w-10 text-center"></i>
+                            <span class="font-bold text-slate-800 text-lg">Salario menor al Salario Mínimo Legal Vigente</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-5 bg-red-50 rounded-xl border border-red-100">
+                            <i class="fas fa-user-shield text-red-500 text-2xl w-10 text-center"></i>
+                            <span class="font-bold text-slate-800 text-lg">Ausencia de EPS/ARL</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-5 bg-red-50 rounded-xl border border-red-100">
+                            <i class="fas fa-file-contract text-red-500 text-2xl w-10 text-center"></i>
+                            <span class="font-bold text-slate-800 text-lg">Contratos limitados a 10 meses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 rounded-3xl p-10 flex flex-col justify-center items-center text-center border border-slate-200">
+                    <i class="fas fa-users-slash text-6xl text-slate-300 mb-6"></i>
+                    <p class="text-slate-600 italic text-xl leading-relaxed italic">"Esta precarización laboral genera una 'docencia de paso' que erosiona la calidad educativa."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: OBJETIVOS -->
+    <div class="slide" id="slide-2">
+        <div class="flex justify-between items-center mb-4">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel opacity-50">
+        </div>
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Objetivos Generales</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-2 gap-8">
+                <div class="card flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-green-700 mb-2">Primero</h3>
+                    <p class="text-slate-700">Fortalecer competencias profesionales mediante rutas de desarrollo continuo.</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-green-700 mb-2">Segundo</h3>
+                    <p class="text-slate-700">Alinear el crecimiento individual con los objetivos estratégicos institucionales.</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-green-700 mb-2">Tercero</h3>
+                    <p class="text-slate-700">Reducir la deserción mediante acompañamiento y reconocimiento.</p>
+                </div>
+                <div class="card flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-green-700 mb-2">Cuarto</h3>
+                    <p class="text-slate-700">Establecer un sistema de evaluación meritocrático y transparente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: JUSTIFICACIÓN -->
+    <div class="slide" id="slide-3">
+        <div class="flex justify-between items-center mb-4">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel opacity-50">
+        </div>
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Justificación</h2>
+        <div class="slide-content">
+            <div class="bg-slate-900 text-white p-12 rounded-3xl shadow-2xl relative overflow-hidden">
+                <i class="fas fa-quote-left absolute top-6 left-6 text-slate-700 text-6xl opacity-40"></i>
+                <p class="text-2xl font-light italic leading-relaxed relative z-10">
+                    "Esta precarización laboral genera una 'docencia de paso' que erosiona la calidad educativa. Como señala Alles (2016), el desarrollo por competencias vincula directamente la formación con el desempeño real en el puesto. Invertir en talento humano no es un gasto operativo, sino la única garantía de sostenibilidad institucional."
+                </p>
+                <p class="text-right mt-8 text-green-400 font-bold text-xl">— Martha Alles (2016)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: ESTRATEGIA - MENTORING -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Estrategia: Mentoring Interno Permanente</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-green-700">Acompañamiento Ético y Pedagógico</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-lg">
+                            <i class="fas fa-calendar-check text-green-600 mt-1"></i>
+                            <span class="text-slate-700 font-medium"><strong>20 sesiones quincenales</strong> de 60 minutos.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-lg">
+                            <i class="fas fa-hourglass-half text-green-600 mt-1"></i>
+                            <span class="text-slate-700 font-medium">Duración total: <strong>10 meses</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-lg">
+                            <i class="fas fa-user-tie text-green-600 mt-1"></i>
+                            <span class="text-slate-700 font-medium">Referente: <strong>Coordinador Académico</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-green-50 p-8 rounded-3xl border border-green-100 shadow-inner">
+                    <p class="text-slate-700 leading-relaxed italic text-lg">
+                        El coordinador actúa como referente ético y pedagógico, fortaleciendo la identidad profesional y humanizando la experiencia laboral inicial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: ESTRATEGIA - RUTA MODULAR -->
+    <div class="slide" id="slide-5">
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Estrategia: Ruta Modular de Competencias</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-3 gap-6">
+                <div class="card text-center p-8 border-b-8 border-b-green-500">
+                    <h4 class="font-bold text-slate-800 mb-2">Módulo 1</h4>
+                    <p class="text-sm text-slate-700 font-medium">Gestión del aula (Manejo de grupos)</p>
+                </div>
+                <div class="card text-center p-8 border-b-8 border-b-green-500">
+                    <h4 class="font-bold text-slate-800 mb-2">Módulo 2</h4>
+                    <p class="text-sm text-slate-700 font-medium">Evaluación formativa (Retroalimentación)</p>
+                </div>
+                <div class="card text-center p-8 border-b-8 border-b-green-500">
+                    <h4 class="font-bold text-slate-800 mb-2">Módulo 3</h4>
+                    <p class="text-sm text-slate-700 font-medium">Convivencia escolar (Mediación)</p>
+                </div>
+            </div>
+            <div class="mt-12 bg-slate-800 text-white p-8 rounded-2xl text-center shadow-lg">
+                <p class="text-3xl font-bold">Inversión: <span class="text-green-400">48 Horas Presenciales</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: PRESUPUESTO -->
+    <div class="slide" id="slide-6">
+        <div class="flex justify-between items-center mb-4">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel opacity-50">
+        </div>
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-6">Presupuesto Total Previsto</h2>
+        <div class="slide-content max-w-4xl mx-auto w-full">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+                <table>
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th>Concepto</th>
+                            <th class="text-right">Inversión (COP)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-700">
+                        <tr><td>Honorarios de formador externo</td><td class="text-right font-bold">$ 1.200.000</td></tr>
+                        <tr><td>Reconocimiento simbólico a cuatro mentores</td><td class="text-right font-bold">$ 1.200.000</td></tr>
+                        <tr><td>Materiales</td><td class="text-right font-bold">$ 300.000</td></tr>
+                        <tr><td>Reserva para imprevistos</td><td class="text-right font-bold">$ 500.000</td></tr>
+                        <tr class="bg-green-50 font-bold text-green-800"><td>TOTAL PREVISTO</td><td class="text-right text-2xl font-bold">$ 3.200.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center mt-6 text-slate-500 font-bold italic text-lg">
+                *Equivale a menos de cuatro meses del costo de rotación ($800.000 por nuevo docente).
+            </p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 8: DIFUSIÓN -->
+    <div class="slide" id="slide-7">
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Acciones de Difusión</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <p class="text-xl font-bold text-slate-700">• Presentación oficial en la asamblea de inicio de año.</p>
+                    <p class="text-xl font-bold text-slate-700">• Inclusión en el Proyecto Educativo Institucional (PEI).</p>
+                    <p class="text-xl font-bold text-slate-700">• Carteleras con el lema: <span class="text-green-600 italic">"Tu crecimiento nos importa"</span>.</p>
+                    <p class="text-xl font-bold text-slate-700">• Entrega pública de certificados ante la comunidad educativa.</p>
+                </div>
+                <div class="bg-green-600 text-white rounded-[3rem] p-12 flex flex-col items-center justify-center text-center shadow-2xl">
+                    <span class="uppercase tracking-widest text-xs font-black mb-6 opacity-80">Cultura Institucional</span>
+                    <h3 class="text-5xl font-extrabold italic leading-tight">"Tu crecimiento nos importa"</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 9: EVALUACIÓN -->
+    <div class="slide" id="slide-8">
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Evaluación del Programa</h2>
+        <div class="slide-content">
+            <div class="grid grid-cols-3 gap-8">
+                <div class="card flex flex-col border-b-8 border-b-green-500 p-8">
+                    <h4 class="text-green-800 font-bold mb-4 uppercase text-sm tracking-widest">Desempeño</h4>
+                    <p class="text-base text-slate-700 italic font-medium">Guía de observación en aula con niveles de <strong>Excelente a Necesidad de mejora urgente</strong>.</p>
+                    <div class="mt-auto pt-4 border-t border-green-200">
+                        <span class="text-xs font-bold text-slate-500 italic">Alles (2016)</span>
+                    </div>
+                </div>
+                <div class="card flex flex-col border-b-8 border-b-green-500 p-8">
+                    <h4 class="text-green-800 font-bold mb-4 uppercase text-sm tracking-widest">Productos</h4>
+                    <p class="text-base text-slate-700 italic font-medium">Lista de cotejo para evaluar <strong>secuencias didácticas</strong> aplicables.</p>
+                    <div class="mt-auto pt-4 border-t border-green-200">
+                        <span class="text-xs font-bold text-slate-500 italic">CONOCER (2012) / AMCP</span>
+                    </div>
+                </div>
+                <div class="card flex flex-col border-b-8 border-b-green-500 p-8">
+                    <h4 class="text-green-800 font-bold mb-4 uppercase text-sm tracking-widest">Competencias</h4>
+                    <p class="text-base text-slate-700 italic font-medium">Retroalimentación entre pares, <strong>dialogada y no anónima</strong>.</p>
+                    <div class="mt-auto pt-4 border-t border-green-200">
+                        <span class="text-xs font-bold text-slate-500 italic">Gan & Triginé (2012)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 10: CONCLUSIÓN -->
+    <div class="slide" id="slide-9">
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Conclusión Final</h2>
+        <div class="slide-content items-center text-center max-w-4xl mx-auto">
+            <p class="text-3xl font-bold text-slate-800 leading-tight mb-8">
+                Este programa transforma la precarización laboral en oportunidades de crecimiento profesional y demuestra que la inversión en talento humano es viable incluso con recursos limitados.
+            </p>
+            <p class="text-xl text-slate-600 italic font-medium">
+                Vinculamos cada acción formativa con un objetivo institucional, garantizando la sostenibilidad pedagógica.
+            </p>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 11: BIBLIOGRAFÍA -->
+    <div class="slide" id="slide-10">
+        <div class="flex justify-between items-center mb-8">
+            <img src="https://cmsutel.s3.amazonaws.com/Group_710dc02780.svg" alt="Logo UTEL" class="logo-utel opacity-40">
+        </div>
+        <h2 class="text-4xl font-bold text-slate-800 utel-border pl-6 mb-8">Bibliografía</h2>
+        <div class="slide-content text-slate-600 text-sm space-y-3">
+            <p>• <strong>Alles, M.</strong> (2016). <i>Dirección estratégica de recursos humanos: gestión por competencias.</i> Granica.</p>
+            <p>• <strong>Asociación Mexicana de Capacitación de Personal, A.C.</strong> (2012). <i>EC0217 Impartición de cursos de formación del capital humano de manera presencial grupal.</i> CONOCER.</p>
+            <p>• <strong>Cruz Flores, B.</strong> (2019). Los factores asociados a la retención y deserción docente durante los primeros años de servicio. <i>Temachtiani</i>, (17), 125-148.</p>
+            <p>• <strong>Gan, F., y Triginé, J.</strong> (2012). <i>Manual de instrumentos de gestión y desarrollo de las personas en las organizaciones.</i> Pirámide.</p>
+            <p>• <strong>Ministerio de Educación Nacional.</strong> (2023). <i>Política Nacional de Formación Docente.</i> Bogotá, Colombia.</p>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <div class="fixed bottom-12 right-12 flex gap-4 z-50">
+        <button onclick="prevSlide()" class="btn-nav" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <button onclick="nextSlide()" class="btn-nav" title="Siguiente"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) slide.classList.add('active');
+            });
+            progressBar.style.width = ((currentSlide + 1) / totalSlides) * 100 + '%';
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
